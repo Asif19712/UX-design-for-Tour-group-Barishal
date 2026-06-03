@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tour Group Barishal — Explore Bangladesh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #085041;
+    --green-main: #0F6E56;
+    --green-mid: #1D9E75;
+    --green-light: #5DCAA5;
+    --green-pale: #E1F5EE;
+    --green-soft: #9FE1CB;
+    --amber: #E9A23B;
+    --amber-pale: #FEF3E2;
+    --text-dark: #1a1a1a;
+    --text-mid: #4a5568;
+    --text-soft: #718096;
+    --bg: #FAFAF8;
+    --white: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --shadow-sm: 0 2px 8px rgba(8,80,65,0.08);
+    --shadow-md: 0 8px 32px rgba(8,80,65,0.12);
+    --shadow-lg: 0 20px 60px rgba(8,80,65,0.16);
+    --r: 14px;
+    --r-sm: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-dark); line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-md); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--green-main); display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--green-dark); }
+  .nav-logo-text span { color: var(--green-mid); }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-mid); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-main); }
+  .nav-cta {
+    background: var(--green-main); color: #fff !important;
+    padding: 10px 22px; border-radius: 24px; font-size: 14px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+    background: #fff; z-index: 99; padding: 2rem 5%; flex-direction: column; gap: 8px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 16px; font-weight: 500; color: var(--text-dark); padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .mobile-menu .m-cta { background: var(--green-main); color: #fff; padding: 14px 0; border-radius: var(--r-sm); text-align: center; margin-top: 12px; border: none; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; padding: 68px 5% 0;
+    background: linear-gradient(160deg, #064033 0%, #0F6E56 45%, #1D9E75 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { max-width: 680px; position: relative; z-index: 1; padding: 80px 0 100px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px; border-radius: 20px; font-size: 13px; color: rgba(255,255,255,0.9);
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); color: #fff; margin-bottom: 20px; font-weight: 700; }
+  .hero h1 span { color: #9FE1CB; }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.75); margin-bottom: 36px; max-width: 520px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-white {
+    background: #fff; color: var(--green-main); padding: 14px 28px;
+    border-radius: 28px; font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12); color: #fff; padding: 14px 28px;
+    border-radius: 28px; font-size: 15px; font-weight: 500; border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  .hero-search {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: var(--r);
+    padding: 6px 6px 6px 18px;
+    display: flex; align-items: center; gap: 12px; max-width: 520px;
+  }
+  .hero-search input {
+    flex: 1; background: transparent; border: none; outline: none;
+    font-size: 14px; color: #fff; font-family: 'DM Sans', sans-serif;
+  }
+  .hero-search input::placeholder { color: rgba(255,255,255,0.5); }
+  .hero-search button {
+    background: #fff; color: var(--green-main); border: none;
+    padding: 10px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: background 0.2s;
+  }
+  .hero-search button:hover { background: var(--green-pale); }
+  .hero-stats {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    position: absolute; bottom: 0; left: 5%; right: 5%;
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15); border-bottom: none;
+    border-radius: var(--r) var(--r) 0 0; padding: 20px 32px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #fff; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5%; }
+  .section-tag {
+    display: inline-block; background: var(--green-pale); color: var(--green-main);
+    font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 16px;
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--text-dark); margin-bottom: 12px; }
+  .section-head p { font-size: 16px; color: var(--text-soft); max-width: 520px; }
+  .section-head { margin-bottom: 48px; }
+  .section-head.center { text-align: center; }
+  .section-head.center p { margin: 0 auto; }
+
+  /* ── TOURS GRID ── */
+  .tours-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .tour-card {
+    background: #fff; border-radius: var(--r); overflow: hidden;
+    border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .tour-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .tour-img {
+    height: 190px; display: flex; align-items: flex-end;
+    background-size: cover; background-position: center; position: relative; overflow: hidden;
+  }
+  .tour-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,80,65,0.7) 0%, transparent 60%);
+  }
+  .tour-img-badge {
+    position: relative; z-index: 1; margin: 0 0 12px 14px;
+    background: var(--amber); color: #fff; font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 12px;
+  }
+  .tour-body { padding: 18px 18px 20px; }
+  .tour-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .tour-meta { display: flex; gap: 14px; font-size: 13px; color: var(--text-soft); margin-bottom: 14px; }
+  .tour-meta span { display: flex; align-items: center; gap: 4px; }
+  .tour-foot { display: flex; align-items: center; justify-content: space-between; }
+  .tour-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--green-main); }
+  .tour-price sub { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 400; color: var(--text-soft); }
+  .btn-book {
+    background: var(--green-main); color: #fff; padding: 9px 18px;
+    border-radius: 20px; font-size: 13px; font-weight: 500; border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-book:hover { background: var(--green-dark); }
+
+  /* ── DESTINATIONS ── */
+  #destinations { background: #fff; }
+  .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dest-card {
+    border-radius: var(--r); overflow: hidden; position: relative; cursor: pointer;
+    aspect-ratio: 3/4; display: flex; align-items: flex-end;
+    transition: transform 0.2s;
+  }
+  .dest-card:first-child { grid-row: span 2; aspect-ratio: auto; min-height: 340px; }
+  .dest-card:hover { transform: scale(1.02); }
+  .dest-bg {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    transition: transform 0.4s;
+  }
+  .dest-card:hover .dest-bg { transform: scale(1.05); }
+  .dest-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,80,65,0.75) 0%, transparent 55%);
+  }
+  .dest-label { position: relative; z-index: 1; padding: 16px; }
+  .dest-label h3 { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; font-weight: 600; }
+  .dest-label p { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  /* ── WHY US ── */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .why-card {
+    background: #fff; border-radius: var(--r); padding: 28px 22px;
+    border: 1px solid var(--border); transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { border-color: var(--green-soft); box-shadow: var(--shadow-sm); }
+  .why-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .why-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; font-family: 'DM Sans', sans-serif; }
+  .why-card p { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  #reviews { background: var(--green-dark); }
+  #reviews .section-tag { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+  #reviews .section-head h2 { color: #fff; }
+  #reviews .section-head p { color: rgba(255,255,255,0.6); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .review-card {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: var(--r);
+    padding: 24px;
+  }
+  .review-stars { color: var(--amber); font-size: 14px; margin-bottom: 12px; }
+  .review-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: var(--green-dark);
+  }
+  .review-name { font-size: 13px; font-weight: 500; color: #fff; }
+  .review-role { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .gallery-item {
+    border-radius: var(--r-sm); overflow: hidden; cursor: pointer;
+    aspect-ratio: 1; position: relative;
+    transition: transform 0.2s;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 240px; }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.4s; }
+  .gallery-item:hover .gallery-bg { transform: scale(1.06); }
+
+  /* ── BOOKING CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green-main), var(--green-mid));
+    text-align: center; padding: 80px 5%;
+  }
+  .cta-section h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: #fff; margin-bottom: 14px; }
+  .cta-section p { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-wa {
+    background: #25D366; color: #fff; padding: 14px 28px; border-radius: 28px;
+    font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+  /* ── FOOTER ── */
+  footer { background: #050F0D; padding: 60px 5% 24px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-about p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.8; margin: 14px 0 20px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--green-main); }
+  .footer-col h4 { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--green-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ── FLOATING WA ── */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 54px; height: 54px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    font-size: 26px; box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 2.5s infinite;
+  }
+  .float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,0.55); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 4px 28px rgba(37,211,102,0.7); }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    .dest-grid { grid-template-columns: 1fr 1fr; }
+    .dest-card:first-child { grid-row: span 1; min-height: 180px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 56px 5%; }
+    .dest-grid { grid-template-columns: 1fr; }
+    .dest-card:first-child { grid-row: span 1; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cta-btns { flex-direction: column; align-items: center; }
+  }
+
+  /* Gradient placeholder colors for images */
+  .bg-sundarban { background: linear-gradient(135deg, #1a5c3a 0%, #2d8c5e 40%, #4db87e 100%); }
+  .bg-coxs { background: linear-gradient(135deg, #1a3a6b 0%, #2e6bbf 40%, #5da0e8 100%); }
+  .bg-kuakata { background: linear-gradient(135deg, #b87333 0%, #d4952a 50%, #f0c060 100%); }
+  .bg-barisal { background: linear-gradient(135deg, #4a7c59 0%, #7ab87a 50%, #a8d8a8 100%); }
+  .bg-sylhet { background: linear-gradient(135deg, #2d5016 0%, #558b2f 50%, #8bc34a 100%); }
+  .bg-rangamati { background: linear-gradient(135deg, #4a2560 0%, #7b4ea0 50%, #b085d0 100%); }
+  .bg-g1 { background: linear-gradient(135deg, #085041, #1D9E75); }
+  .bg-g2 { background: linear-gradient(135deg, #1a3a6b, #5da0e8); }
+  .bg-g3 { background: linear-gradient(135deg, #b87333, #f0c060); }
+  .bg-g4 { background: linear-gradient(135deg, #4a2560, #b085d0); }
+  .bg-g5 { background: linear-gradient(135deg, #2d5016, #8bc34a); }
+  .bg-g6 { background: linear-gradient(135deg, #4a7c59, #a8d8a8); }
+  .bg-g7 { background: linear-gradient(135deg, #6b1a3a, #e85d8a); }
+  .bg-g8 { background: linear-gradient(135deg, #1a4a6b, #60b0e0); }
+  .av1 { background: #9FE1CB; }
+  .av2 { background: #F0C080; }
+  .av3 { background: #E8A0C0; }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa" href="#" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">💬</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <div class="nav-logo-text">Tour Group <span>Barishal</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#tours">Tours</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#why">Why TGB</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#tours" onclick="closeMobile()">Tours</a>
+  <a href="#destinations" onclick="closeMobile()">Destinations</a>
+  <a href="#why" onclick="closeMobile()">Why TGB</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" class="m-cta" onclick="closeMobile()">📅 Book a Tour Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🏆 Barishal's Most Trusted Tour Operator</div>
+    <h1>Explore <span>Bangladesh</span><br>with TGB</h1>
+    <p>Affordable group tours, student packages, Sundarban adventures, and sea beach escapes — all from Barishal.</p>
+    <div class="hero-btns">
+      <button class="btn-white" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">View Tour Packages</button>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+    </div>
+    <div class="hero-search">
+      <span style="font-size:16px;">🔍</span>
+      <input type="text" placeholder="Search destination, tour type…" id="searchInput" />
+      <button onclick="handleSearch()">Search</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Happy Travelers</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">50+</div><div class="hero-stat-label">Tour Packages</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">20+</div><div class="hero-stat-label">Destinations</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">5★</div><div class="hero-stat-label">Average Rating</div></div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section id="tours">
+  <div class="section-head fade-up">
+    <div class="section-tag">Our Packages</div>
+    <h2>Popular Tour Packages</h2>
+    <p>Choose from our carefully curated tour experiences across Bangladesh's most beautiful destinations.</p>
+  </div>
+  <div class="tours-grid">
+    <div class="tour-card fade-up">
+      <div class="tour-img bg-sundarban">
+        <div class="tour-img-overlay"></div>
+        <div class="tour-img-badge">🌟 Best Seller</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-title">Sundarban Adventure Tour</div>
+        <div class="tour-meta">
+          <span>📅 3 Days</span>
+          <span>👥 Group Tour</span>
+          <span>🌿 Nature</span>
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">৳3,500 <sub>/ person</sub></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card fade-up" style="transition-delay:0.1s">
+      <div class="tour-img bg-coxs">
+        <div class="tour-img-overlay"></div>
+        <div class="tour-img-badge">🎓 Student Special</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-title">Cox's Bazar Beach Tour</div>
+        <div class="tour-meta">
+          <span>📅 2 Days</span>
+          <span>🏖️ Sea Beach</span>
+          <span>💰 Budget</span>
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">৳2,800 <sub>/ person</sub></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card fade-up" style="transition-delay:0.2s">
+      <div class="tour-img bg-kuakata">
+        <div class="tour-img-overlay"></div>
+        <div class="tour-img-badge">🌅 Scenic</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-title">Kuakata Sunrise Day Tour</div>
+        <div class="tour-meta">
+          <span>📅 1 Day</span>
+          <span>🌅 Day Tour</span>
+          <span>🚌 Transport</span>
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">৳1,200 <sub>/ person</sub></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card fade-up" style="transition-delay:0.3s">
+      <div class="tour-img bg-sylhet">
+        <div class="tour-img-overlay"></div>
+        <div class="tour-img-badge">🍃 Educational</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-title">Sylhet Tea Garden Tour</div>
+        <div class="tour-meta">
+          <span>📅 3 Days</span>
+          <span>🎓 Educational</span>
+          <span>🍵 Cultural</span>
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">৳3,200 <sub>/ person</sub></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card fade-up" style="transition-delay:0.1s">
+      <div class="tour-img bg-rangamati">
+        <div class="tour-img-overlay"></div>
+        <div class="tour-img-badge">🏔️ Adventure</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-title">Rangamati Hill Tour</div>
+        <div class="tour-meta">
+          <span>📅 2 Days</span>
+          <span>⛰️ Hill Tracts</span>
+          <span>🛶 Boat Ride</span>
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">৳2,500 <sub>/ person</sub></div>
+          <button class="btn-book">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="tour-card fade-up" style="transition-delay:0.2s">
+      <div class="tour-img bg-barisal">
+        <div class="tour-img-overlay"></div>
+        <div class="tour-img-badge">🏢 Corporate</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-title">Corporate Group Package</div>
+        <div class="tour-meta">
+          <span>📅 Flexible</span>
+          <span>👔 Corporate</span>
+          <span>✈️ Custom</span>
+        </div>
+        <div class="tour-foot">
+          <div class="tour-price">Custom <sub>pricing</sub></div>
+          <button class="btn-book">Enquire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-head fade-up">
+    <div class="section-tag">Explore</div>
+    <h2>Popular Destinations</h2>
+    <p>From the mangrove forests of Sundarban to the endless beaches of Cox's Bazar.</p>
+  </div>
+  <div class="dest-grid fade-up">
+    <div class="dest-card">
+      <div class="dest-bg bg-sundarban"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-label">
+        <h3>Sundarban</h3>
+        <p>UNESCO World Heritage Site</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg bg-coxs"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-label">
+        <h3>Cox's Bazar</h3>
+        <p>World's longest sea beach</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg bg-kuakata"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-label">
+        <h3>Kuakata</h3>
+        <p>Sunrise & sunset beach</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg bg-sylhet"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-label">
+        <h3>Sylhet</h3>
+        <p>Tea gardens & hills</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-bg bg-rangamati"></div>
+      <div class="dest-overlay"></div>
+      <div class="dest-label">
+        <h3>Rangamati</h3>
+        <p>Hill tracts & lake</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="background:#fff;">
+  <div class="section-head center fade-up">
+    <div class="section-tag">Why TGB?</div>
+    <h2>The TGB Difference</h2>
+    <p>We make travel affordable, safe, and unforgettable for every kind of traveler.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-icon">💰</div>
+      <h3>Affordable Prices</h3>
+      <p>Specially priced packages for students and groups. Transparent pricing with no hidden costs.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.08s">
+      <div class="why-icon">🛡️</div>
+      <h3>Safe Travel</h3>
+      <p>Experienced guides, verified transportation, and 24/7 support throughout your journey.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.16s">
+      <div class="why-icon">🚌</div>
+      <h3>Comfortable Transport</h3>
+      <p>AC buses, private cars, and boats — all well-maintained for a smooth travel experience.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.24s">
+      <div class="why-icon">📸</div>
+      <h3>Photography Moments</h3>
+      <p>We plan tours with the best photo spots, sunrise views, and Instagram-worthy moments.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.32s">
+      <div class="why-icon">📱</div>
+      <h3>Easy Online Booking</h3>
+      <p>Book via website, WhatsApp, or Messenger in minutes. Quick confirmation guaranteed.</p>
+    </div>
+    <div class="why-card fade-up" style="transition-delay:0.4s">
+      <div class="why-icon">🎓</div>
+      <h3>Student Friendly</h3>
+      <p>Special educational tour packages designed for university and college groups across Bangladesh.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-head center fade-up">
+    <div class="section-tag">Testimonials</div>
+    <h2 style="color:#fff;">What Travelers Say</h2>
+    <p>Real experiences from real travelers who explored Bangladesh with TGB.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The Sundarban trip was absolutely amazing. Everything was well-organized and the guide was very knowledgeable. Highly recommend TGB to all students!"</p>
+      <div class="review-author">
+        <div class="review-avatar av1">RH</div>
+        <div>
+          <div class="review-name">Rahim Hossain</div>
+          <div class="review-role">University Student, Barishal</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up" style="transition-delay:0.1s">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We booked a group tour for 25 people and TGB managed everything perfectly. The beach at Cox's Bazar was breathtaking. Will definitely travel again!"</p>
+      <div class="review-author">
+        <div class="review-avatar av2">FA</div>
+        <div>
+          <div class="review-name">Fatema Akter</div>
+          <div class="review-role">Teacher, Dhaka</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-up" style="transition-delay:0.2s">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best student tour package in Bangladesh! Very affordable and the team was super friendly. The photos from Rangamati were stunning. 10 out of 10!"</p>
+      <div class="review-author">
+        <div class="review-avatar av3">SK</div>
+        <div>
+          <div class="review-name">Sajid Khan</div>
+          <div class="review-role">College Student, Barisal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-head fade-up">
+    <div class="section-tag">Gallery</div>
+    <h2>Tour Moments</h2>
+    <p>A glimpse into the beautiful experiences our travelers have captured.</p>
+  </div>
+  <div class="gallery-grid fade-up">
+    <div class="gallery-item"><div class="gallery-bg bg-sundarban"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-coxs"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-kuakata"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-rangamati"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-sylhet"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-barisal"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-g7"></div></div>
+    <div class="gallery-item"><div class="gallery-bg bg-g8"></div></div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-tag" style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);">Ready to Travel?</div>
+  <h2>Book Your Next Adventure Today</h2>
+  <p>Get in touch via WhatsApp, Messenger, or fill out our booking form. Fast confirmation guaranteed.</p>
+  <div class="cta-btns">
+    <button class="btn-wa">💬 Chat on WhatsApp</button>
+    <button class="btn-white" style="background:#fff;color:var(--green-main);padding:14px 28px;border-radius:28px;font-size:15px;font-weight:600;border:none;cursor:pointer;">📅 Fill Booking Form</button>
+    <button class="btn-ghost">📞 Call Us</button>
+  </div>
+
+  <!-- SIMPLE BOOKING FORM -->
+  <div style="margin-top:48px; background:rgba(255,255,255,0.1); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.2); border-radius:var(--r); padding:32px; max-width:560px; margin-left:auto; margin-right:auto; text-align:left;">
+    <h3 style="font-family:'Playfair Display',serif; color:#fff; font-size:20px; margin-bottom:24px;">Quick Booking Enquiry</h3>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+      <div>
+        <label style="font-size:12px;color:rgba(255,255,255,0.6);display:block;margin-bottom:6px;">Full Name</label>
+        <input type="text" placeholder="Your name" style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
+      </div>
+      <div>
+        <label style="font-size:12px;color:rgba(255,255,255,0.6);display:block;margin-bottom:6px;">Phone / WhatsApp</label>
+        <input type="tel" placeholder="+880…" style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
+      </div>
+      <div>
+        <label style="font-size:12px;color:rgba(255,255,255,0.6);display:block;margin-bottom:6px;">Destination</label>
+        <select style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.2);background:rgba(30,80,65,0.9);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;">
+          <option>Sundarban</option>
+          <option>Cox's Bazar</option>
+          <option>Kuakata</option>
+          <option>Sylhet</option>
+          <option>Rangamati</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:12px;color:rgba(255,255,255,0.6);display:block;margin-bottom:6px;">Travel Date</label>
+        <input type="date" style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
+      </div>
+      <div style="grid-column:span 2">
+        <label style="font-size:12px;color:rgba(255,255,255,0.6);display:block;margin-bottom:6px;">Number of Travelers</label>
+        <input type="number" placeholder="e.g. 10" min="1" style="width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;" />
+      </div>
+    </div>
+    <button onclick="submitBooking()" style="margin-top:18px;width:100%;padding:14px;background:#fff;color:var(--green-main);border:none;border-radius:var(--r-sm);font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;">
+      Send Booking Request 🚀
+    </button>
+    <div id="bookingMsg" style="display:none;margin-top:12px;text-align:center;color:rgba(255,255,255,0.8);font-size:13px;">
+      ✅ Your request has been sent! We'll contact you within 24 hours.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <div class="nav-logo" style="margin-bottom:0">
+        <div class="nav-logo-icon" style="background:var(--green-main)">🌿</div>
+        <div class="nav-logo-text">Tour Group <span>Barishal</span></div>
+      </div>
+      <p>Barishal's trusted travel partner since 2018. We make affordable, safe, and memorable tours accessible for students, families, and corporate groups across Bangladesh.</p>
+      <div class="footer-socials">
+        <div class="social-btn" title="Facebook">f</div>
+        <div class="social-btn" title="Instagram">📸</div>
+        <div class="social-btn" title="TikTok">🎵</div>
+        <div class="social-btn" title="YouTube">▶</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Tour Types</h4>
+      <ul>
+        <li><a href="#">Group Tours</a></li>
+        <li><a href="#">Day Tours</a></li>
+        <li><a href="#">Student Packages</a></li>
+        <li><a href="#">Sundarban Tours</a></li>
+        <li><a href="#">Sea Beach Tours</a></li>
+        <li><a href="#">Corporate Tours</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Barishal, Bangladesh</a></li>
+        <li><a href="#">📞 +880 1XXXXXXXXX</a></li>
+        <li><a href="#">✉️ info@tgbarishal.com</a></li>
+        <li><a href="#">💬 WhatsApp Us</a></li>
+        <li><a href="#">📘 Facebook Page</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Tour Group Barishal. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service · Refund Policy</p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hamburger menu
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Search
+  function handleSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) { document.getElementById('tours').scrollIntoView({ behavior: 'smooth' }); }
+  }
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleSearch();
+  });
+
+  // Booking form
+  function submitBooking() {
+    const msg = document.getElementById('bookingMsg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  }
+</script>
+</body>
+</html>
